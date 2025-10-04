@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zainzz Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            overflow-x: hidden;
+        }
+
+        #network-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box, .settings-container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card {
+            background: rgba(17, 24, 39, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 2px solid #9333ea;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            background: linear-gradient(to right, #dc2626, #9333ea);
+            padding: 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        .header p {
+            color: white;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: #ef4444;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #1f2937;
+            border: 2px solid #9333ea;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #ef4444;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #a78bfa;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .error {
+            background: rgba(127, 29, 29, 0.5);
+            border: 1px solid #ef4444;
+            border-radius: 8px;
+            padding: 12px;
+            color: #fca5a5;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #dc2626, #9333ea);
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+        }
+
+        .footer-text {
+            text-align: center;
+            padding: 24px;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .settings-header {
+            background: linear-gradient(to right, #dc2626, #9333ea);
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .mode-selector {
+            background: rgba(17, 24, 39, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 2px solid #9333ea;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .mode-title {
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #374151;
+            background: #1f2937;
+            color: #9ca3af;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(to right, #dc2626, #9333ea);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+        }
+
+        .settings-box {
+            background: rgba(17, 24, 39, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 2px solid #9333ea;
+            padding: 24px;
+            margin-bottom: 80px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(31, 41, 55, 0.5);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #9333ea;
+            margin-bottom: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .setting-item:hover {
+            border-color: #ef4444;
+        }
+
+        .setting-label {
+            color: white;
+            font-weight: 600;
+        }
+
+        .toggle-switch {
+            width: 56px;
+            height: 32px;
+            background: #374151;
+            border-radius: 16px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: linear-gradient(to right, #ef4444, #9333ea);
+        }
+
+        .toggle-knob {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active .toggle-knob {
+            transform: translateX(24px);
+        }
+
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to right, #dc2626, #9333ea);
+            padding: 16px;
+            z-index: 20;
+        }
+
+        .bottom-bar p {
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="network-canvas"></canvas>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="container">
+        <div class="login-box">
+            <div class="card">
+                <div class="header">
+                    <h1>ZAINZZ SETTINGS</h1>
+                    <p>Android Settings Pro</p>
+                </div>
+                <div class="content">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" placeholder="Masukkan username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="password-container">
+                            <input type="password" id="password" placeholder="Masukkan password">
+                            <button class="toggle-password" onclick="togglePassword()">👁️</button>
+                        </div>
+                    </div>
+                    <div id="errorMsg" class="error hidden"></div>
+                    <button class="btn" onclick="handleLogin()">LOGIN</button>
+                </div>
+                <div class="footer-text">
+                    © 2024 Zainzz Settings
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div id="settingsPage" class="container hidden" style="padding-bottom: 80px;">
+        <div class="settings-container">
+            <div class="settings-header">
+                <h1 style="color: white; font-size: 28px; font-weight: bold; animation: pulse 2s infinite;">ZAINZZ SETTINGS</h1>
+                <p style="color: white; margin-top: 8px;">Welcome, Zainzz!</p>
+            </div>
+
+            <div class="mode-selector">
+                <h2 class="mode-title">PILIH MENU</h2>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" id="noRootBtn" onclick="selectMode('noroot')">NO ROOT</button>
+                    <button class="mode-btn" id="rootBtn" onclick="selectMode('root')">ROOT</button>
+                </div>
+            </div>
+
+            <div class="settings-box">
+                <h2 class="mode-title">MENU SETTINGS</h2>
+                <div class="setting-item">
+                    <span class="setting-label">Aim Setting</span>
+                    <div class="toggle-switch" onclick="toggleSetting(this, 'aimSetting')">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Bost Fps</span>
+                    <div class="toggle-switch" onclick="toggleSetting(this, 'bostFps')">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Aim Perfeck</span>
+                    <div class="toggle-switch" onclick="toggleSetting(this, 'aimPerfeck')">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Aim Head</span>
+                    <div class="toggle-switch" onclick="toggleSetting(this, 'aimHead')">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Easy Drag</span>
+                    <div class="toggle-switch" onclick="toggleSetting(this, 'easyDrag')">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Zainzz Setting</span>
+                    <div class="toggle-switch" onclick="toggleSetting(this, 'zainzzSetting')">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="bottomBar" class="bottom-bar hidden">
+        <p>@zainzzsetting</p>
+    </div>
+
+    <script>
+        // Network Animation
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
+        let nodes = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function initNodes() {
+            nodes = [];
+            for (let i = 0; i < 25; i++) {
+                nodes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5
+                });
+            }
+        }
+
+        function drawNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Update positions
+            nodes.forEach(node => {
+                node.x += node.vx;
+                node.y += node.vy;
+
+                if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
+                if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
+            });
+
+            // Draw lines
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        const opacity = (1 - distance / 150) * 0.4;
+                        ctx.strokeStyle = `rgba(16, 185, 129, ${opacity})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Draw nodes
+            nodes.forEach(node => {
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = '#10b981';
+                ctx.fillStyle = '#34d399';
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            });
+
+            requestAnimationFrame(drawNetwork);
+        }
+
+        // Login functionality
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+        }
+
+        function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (username === 'Zainzz' && password === 'Tulalit') {
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('settingsPage').classList.remove('hidden');
+                document.getElementById('bottomBar').classList.remove('hidden');
+            } else {
+                errorMsg.textContent = 'Username atau Password salah!';
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        // Mode selection
+        function selectMode(mode) {
+            const noRootBtn = document.getElementById('noRootBtn');
+            const rootBtn = document.getElementById('rootBtn');
+
+            if (mode === 'noroot') {
+                noRootBtn.classList.add('active');
+                rootBtn.classList.remove('active');
+            } else {
+                rootBtn.classList.add('active');
+                noRootBtn.classList.remove('active');
+            }
+        }
+
+        // Sound function
+        function playSound(isActive) {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            if (isActive) {
+                oscillator.frequency.value = 800;
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            } else {
+                oscillator.frequency.value = 400;
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+            }
+
+            oscillator.type = 'sine';
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // Toggle settings
+        function toggleSetting(element, settingName) {
+            element.classList.toggle('active');
+            const isActive = element.classList.contains('active');
+            playSound(isActive);
+        }
+
+        // Enter key support
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleLogin();
+            }
+        });
+
+        // Initialize
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initNodes();
+        });
+
+        resizeCanvas();
+        initNodes();
+        drawNetwork();
+    </script>
+</body>
+</html>
