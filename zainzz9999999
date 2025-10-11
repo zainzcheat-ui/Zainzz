@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zainzz Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #111827;
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(to right, #ef4444, #a855f7);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .menu-section {
+            border: 2px solid #a855f7;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            background: rgba(31, 41, 55, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f87171;
+            margin-bottom: 16px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .menu-button {
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-button.active {
+            background: linear-gradient(to right, #ef4444, #a855f7);
+            color: white;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .menu-button.inactive {
+            background: #374151;
+            color: #9ca3af;
+        }
+
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid #3b82f6;
+            background: rgba(17, 24, 39, 0.7);
+            transition: all 0.3s;
+        }
+
+        .setting-item.special {
+            border-color: #ef4444;
+        }
+
+        .setting-label {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .toggle {
+            width: 56px;
+            height: 32px;
+            background: #4b5563;
+            border-radius: 16px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle.active {
+            background: white;
+        }
+
+        .toggle-circle {
+            width: 24px;
+            height: 24px;
+            background: #1f2937;
+            border-radius: 50%;
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            transition: transform 0.3s;
+        }
+
+        .toggle.active .toggle-circle {
+            transform: translateX(24px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .footer p {
+            color: #a855f7;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .social-button {
+            width: 100%;
+            padding: 20px;
+            border-radius: 16px;
+            font-weight: bold;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-bottom: 16px;
+        }
+
+        .tiktok-button {
+            background: linear-gradient(135deg, #000000, #ee1d52, #69c9d0);
+            box-shadow: 0 8px 30px rgba(238, 29, 82, 0.4);
+        }
+
+        .whatsapp-button {
+            background: linear-gradient(135deg, #25D366, #128C7E, #075E54);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .social-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .tiktok-button:hover {
+            box-shadow: 0 12px 40px rgba(238, 29, 82, 0.6);
+        }
+
+        .whatsapp-button:hover {
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        .social-button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div class="container">
+        <div class="header">
+            <h1>ZAINZZ EVERLUZZ</h1>
+            <p>Welcome, To Setting Zainzz!</p>
+        </div>
+
+        <div class="menu-section">
+            <h2 class="menu-title">PILIH MENU</h2>
+            <div class="button-group">
+                <button class="menu-button active" id="noroot">NO ROOT</button>
+                <button class="menu-button inactive" id="root">ROOT</button>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2 class="menu-title">MENU SEETING</h2>
+            <div class="settings-list">
+                <div class="setting-item">
+                    <span class="setting-label">Aim Setting</span>
+                    <div class="toggle" data-setting="aimSetting">
+                        <div class="toggle-circle"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Bost Fps</span>
+                    <div class="toggle" data-setting="bostFps">
+                        <div class="toggle-circle"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Aim Perfect</span>
+                    <div class="toggle" data-setting="aimPerfect">
+                        <div class="toggle-circle"></div>
+                    </div>
+                </div>
+                <div class="setting-item special">
+                    <span class="setting-label">Aim Head</span>
+                    <div class="toggle" data-setting="aimHead">
+                        <div class="toggle-circle"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Easy Drag</span>
+                    <div class="toggle" data-setting="easyDrag">
+                        <div class="toggle-circle"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Zainzz Setting</span>
+                    <div class="toggle" data-setting="zainzzSetting">
+                        <div class="toggle-circle"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2 class="menu-title">SOSIAL MEDIA</h2>
+            
+            <a href="https://www.tiktok.com/@zainzz444nowak?_t=ZS-90P7O4e8coX&_r=1" class="social-button tiktok-button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 10px;">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+                TIKTOK ZAINZZ
+            </a>
+            
+            <a href="https://whatsapp.com/channel/0029Vb9xsrL2v1IzlP4N8B1d" target="_blank" class="social-button whatsapp-button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 10px;">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                SALURAN ZAINZZ
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>@zainzzsetting</p>
+        </div>
+    </div>
+
+    <script>
+        // Canvas Animation
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Create particles
+        const particles = [];
+        const particleCount = 80;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 1.5,
+                vy: (Math.random() - 0.5) * 1.5,
+                radius: 3
+            });
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(17, 24, 39, 1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const maxDistance = 120;
+
+            // Draw connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < maxDistance) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        const opacity = (1 - distance / maxDistance) * 0.6;
+                        ctx.strokeStyle = `rgba(239, 68, 68, ${opacity})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Update and draw particles
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                p.x = Math.max(0, Math.min(canvas.width, p.x));
+                p.y = Math.max(0, Math.min(canvas.height, p.y));
+
+                // Draw particle with glow
+                const gradient = ctx.createRadialGradient(
+                    p.x, p.y, 0,
+                    p.x, p.y, p.radius * 3
+                );
+                gradient.addColorStop(0, 'rgba(239, 68, 68, 1)');
+                gradient.addColorStop(0.5, 'rgba(239, 68, 68, 0.5)');
+                gradient.addColorStop(1, 'rgba(239, 68, 68, 0)');
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+
+                // Core particle
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#ef4444';
+                ctx.fill();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Menu buttons
+        const menuButtons = document.querySelectorAll('.menu-button');
+        menuButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                menuButtons.forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('inactive');
+                });
+                btn.classList.remove('inactive');
+                btn.classList.add('active');
+            });
+        });
+
+        // Audio Context untuk bunyi
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        // Fungsi untuk membuat bunyi beep
+        function playBeep(frequency, duration, type = 'ON') {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+
+            gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + duration);
+        }
+
+        // Fungsi untuk suara text-to-speech
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                utterance.rate = 1.2;
+                utterance.pitch = 1.1;
+                utterance.volume = 1;
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Toggle switches dengan suara
+        const toggles = document.querySelectorAll('.toggle');
+        
+        const soundTexts = {
+            'aimSetting': 'AIM SETTING ON',
+            'bostFps': 'BOOST FPS ON',
+            'aimPerfect': 'AIM PERFECT ON',
+            'aimHead': 'AIM HEAD ON',
+            'easyDrag': 'EASY DRAG ON',
+            'zainzzSetting': 'ZAINZZ XITERZ Y AKTIF'
+        };
+
+        toggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const isActive = toggle.classList.toggle('active');
+                const settingName = toggle.getAttribute('data-setting');
+                
+                if (isActive) {
+                    // Bunyi beep ON (nada tinggi)
+                    playBeep(800, 0.15);
+                    setTimeout(() => playBeep(1000, 0.2), 150);
+                    
+                    // Suara text
+                    if (soundTexts[settingName]) {
+                        setTimeout(() => speak(soundTexts[settingName]), 400);
+                    }
+                } else {
+                    // Bunyi beep OFF (nada rendah)
+                    playBeep(600, 0.15);
+                    setTimeout(() => playBeep(400, 0.2), 150);
+                    
+                    // Suara text OFF
+                    if (soundTexts[settingName]) {
+                        const offText = soundTexts[settingName].replace('ON', 'OFF').replace('AKTIF', 'NONAKTIF');
+                        setTimeout(() => speak(offText), 400);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
